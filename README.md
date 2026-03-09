@@ -63,3 +63,21 @@ The voting application only accepts one vote per client browser. It does not reg
 This isn't an example of a properly architected perfectly designed distributed app... it's just a simple
 example of the various types of pieces and languages you might see (queues, persistent data, etc), and how to
 deal with them in Docker at a basic level.
+
+## CI build and push (for your fork)
+
+This repository includes a GitHub Actions workflow at `.github/workflows/docker-build-push.yml`.
+
+- On pull requests to `main`, it builds the `vote`, `result`, `worker`, and `seed-data` images (no push).
+- On pushes to `main`, it builds and pushes those images to GitHub Container Registry (GHCR):
+
+	- `ghcr.io/<your-github-username-or-org>/example-voting-app-vote`
+	- `ghcr.io/<your-github-username-or-org>/example-voting-app-result`
+	- `ghcr.io/<your-github-username-or-org>/example-voting-app-worker`
+	- `ghcr.io/<your-github-username-or-org>/example-voting-app-seed-data`
+
+### One-time setup in your fork
+
+1. In your repo, go to **Settings → Actions → General** and allow GitHub Actions to run.
+2. Ensure workflows can write packages (the workflow already requests `packages: write`).
+3. Push to `main` or open a PR to trigger the pipeline.
